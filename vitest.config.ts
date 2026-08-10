@@ -19,6 +19,14 @@ export default defineConfig({
           include: ["src/**/*.test.tsx"],
           setupFiles: ["./src/test/setup.ts"]
         }
+      },
+      {
+        root: "./packages/shared",
+        test: {
+          name: "shared",
+          environment: "node",
+          include: ["src/**/*.test.ts"]
+        }
       }
     ]
   }
