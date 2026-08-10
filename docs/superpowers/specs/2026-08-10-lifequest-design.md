@@ -1,295 +1,295 @@
-# LifeQuest Full-Stack Learning Project — Design Specification
+# LifeQuest 全栈学习项目——设计规格
 
-**Date:** 2026-08-10  
-**Status:** Approved for implementation planning
+**日期：** 2026-08-10
+**状态：** 已确认，可进入实施计划阶段
 
-## 1. Product Summary
+## 1. 项目概述
 
-LifeQuest is a full-stack, game-inspired personal growth application. Users turn long-term goals into quests, track recurring habits, run focus sessions, and earn experience points and achievements from verified actions.
+LifeQuest 是一个带有游戏化风格的全栈个人成长应用。用户可以把长期目标转化为任务，追踪周期性习惯，进行专注计时，并通过经过后端验证的行为获得经验值和成就。
 
-The project has two equal goals:
+这个项目有两个同等重要的目标：
 
-1. Be polished and distinctive enough to present as a public GitHub portfolio project.
-2. Be organized as a practical React and Node.js learning reference for a developer who already knows modern JavaScript and is learning React with TypeScript.
+1. 具备足够精致且有辨识度的产品体验，可以作为公开的 GitHub 作品展示。
+2. 采用适合学习的工程组织方式，帮助已经掌握现代 JavaScript、正在学习 React 和 TypeScript 的开发者理解真实项目。
 
-The application will use original product design and implementation. Its structural conventions are informed by [Bulletproof React](https://github.com/alan2207/bulletproof-react), while its REST authentication and CRUD layering take inspiration from the [RealWorld Express/Prisma example](https://github.com/gothinkster/node-express-realworld-example-app). The learning coverage follows the React documentation's emphasis on components, state, events, lists, forms, one-way data flow, reducers, context, and Hooks.
+项目的产品设计和代码将独立完成。前端目录结构会参考 [Bulletproof React](https://github.com/alan2207/bulletproof-react) 的功能模块思想；REST 接口、认证和 CRUD 分层会参考 [RealWorld Express/Prisma 示例](https://github.com/gothinkster/node-express-realworld-example-app)。学习内容遵循 React 官方文档强调的组件、状态、事件、列表、表单、单向数据流、Reducer、Context 和 Hooks 等核心概念。
 
-## 2. Goals and Non-Goals
+## 2. 项目目标与首版边界
 
-### Goals
+### 2.1 项目目标
 
-- Teach common React syntax and application patterns in production-shaped code.
-- Demonstrate a complete TypeScript data flow from React to Node.js and MySQL.
-- Include secure email/password registration, login, refresh, logout, and ownership checks.
-- Cover meaningful CRUD, filtering, pagination, forms, charts, timers, themes, responsive layout, and error states.
-- Supply seed data, Docker-based local setup, automated tests, CI, and learning documentation.
-- Keep feature modules small enough to understand independently.
+- 在接近真实生产项目的代码中讲解常用 React 语法和应用模式。
+- 展示从 React、Node.js 到 MySQL 的完整 TypeScript 数据流。
+- 包含安全的邮箱密码注册、登录、令牌刷新、退出和数据所有权校验。
+- 覆盖有实际意义的 CRUD、筛选、分页、表单、图表、计时器、主题、响应式布局和错误状态。
+- 提供种子数据、Docker 本地环境、自动化测试、持续集成和学习文档。
+- 保持功能模块边界清晰，让每个模块都能独立阅读和理解。
 
-### Non-Goals for Version 1
+### 2.2 首版不包含的功能
 
-- Friends, social feeds, leaderboards, chat, or real-time collaboration.
-- Payments, subscriptions, maps, or third-party OAuth.
-- Native mobile applications.
-- A microservice architecture or event broker.
-- User-authored achievement rules or arbitrary workflow automation.
+- 好友、动态流、排行榜、聊天或实时协作。
+- 支付、订阅、地图或第三方 OAuth 登录。
+- 原生移动端应用。
+- 微服务架构或消息队列。
+- 由用户自定义的成就规则或任意工作流自动化。
 
-These omissions keep the first version focused on React fundamentals and a coherent full-stack architecture.
+这些功能不属于首版范围，目的是让项目聚焦于 React 核心知识和一套完整、清晰的全栈架构。
 
-## 3. Core User Journey
+## 3. 核心用户流程
 
-1. A visitor registers or logs in.
-2. The user creates a long-term goal such as “Master React.”
-3. The goal is divided into tasks with priority, tags, due dates, difficulty, and XP rewards.
-4. The user creates daily or weekly habits and records check-ins.
-5. The user runs Pomodoro-style focus sessions, optionally linked to a task.
-6. Completing eligible actions awards XP through backend-controlled rules.
-7. Total XP determines the user's level and can unlock achievements.
-8. The dashboard and analytics pages visualize daily and weekly progress.
+1. 访客注册或登录。
+2. 用户创建一个长期目标，例如“掌握 React”。
+3. 用户把目标拆分成任务，并设置优先级、标签、截止日期、难度和经验奖励。
+4. 用户创建每日或每周习惯并进行打卡。
+5. 用户运行番茄钟式专注计时，可选择关联某个任务。
+6. 完成符合条件的行为后，由后端规则发放经验值。
+7. 累计经验值决定用户等级，并可能解锁成就。
+8. 用户在仪表盘和数据分析页面查看每日及每周进展。
 
-## 4. Feature Scope and React Learning Map
+## 4. 功能范围与 React 学习地图
 
-### Authentication
+### 4.1 身份认证
 
-- Registration, login, logout, session refresh, and current-user profile.
-- Controlled inputs, event handlers, conditional rendering, React Hook Form, Zod, Context, and protected routes.
+- 注册、登录、退出、会话刷新和当前用户资料。
+- 学习受控输入、事件处理、条件渲染、React Hook Form、Zod、Context 和受保护路由。
 
-### Dashboard
+### 4.2 总览仪表盘
 
-- Level and XP progress, today's quests, habit summary, focus snapshot, recent achievements, and quick actions.
-- Component composition, props, list rendering, parallel queries, skeletons, empty states, and derived values.
+- 展示等级与经验进度、今日任务、习惯摘要、专注数据、最近成就和快捷操作。
+- 学习组件组合、Props、列表渲染、并行查询、加载骨架、空状态和派生数据。
 
-### Goals and Tasks
+### 4.3 目标与任务
 
-- Goal and task CRUD, status changes, search, tags, sorting, filters, and server pagination.
-- Query parameters, modal forms, mutations, optimistic UI where safe, cache invalidation, and rollback.
+- 目标和任务的增删改查、状态变更、搜索、标签、排序、筛选和服务端分页。
+- 学习查询参数、模态表单、Mutation、适合场景下的乐观更新、缓存失效和错误回滚。
 
-### Habit Tracking
+### 4.4 习惯追踪
 
-- Daily or weekly habits, check-in toggling, streak calculation, and a calendar heatmap.
-- Date utilities, state lifting, reusable controlled components, custom Hooks, and accessible grid UI.
+- 每日或每周习惯、打卡切换、连续天数计算和日历热力图。
+- 学习日期工具、状态提升、可复用受控组件、自定义 Hook 和可访问的网格界面。
 
-### Focus Mode
+### 4.5 专注模式
 
-- Configurable focus/break intervals, pause/resume, task linking, completion recording, and history.
-- `useEffect`, cleanup, `useRef`, Zustand, document visibility, and timer restoration from timestamps.
+- 可配置的专注与休息时长、暂停与恢复、关联任务、完成记录和历史数据。
+- 学习 `useEffect`、副作用清理、`useRef`、Zustand、页面可见性和基于时间戳的计时器恢复。
 
-### Achievements and Analytics
+### 4.6 成就与数据分析
 
-- Achievement gallery, unlock states, task/habit/focus trends, completion rate, XP history, and focus duration charts.
-- Recharts, `useMemo`, API aggregation data, responsive visualization, and accessible chart summaries.
+- 成就图鉴、解锁状态、任务/习惯/专注趋势、完成率、经验历史和专注时长图表。
+- 学习 Recharts、`useMemo`、数据转换、响应式可视化和图表的无障碍摘要。
 
-### Profile and Preferences
+### 4.7 个人资料与偏好设置
 
-- Display name, avatar, theme, timer defaults, and account actions.
-- File upload, forms, Theme Context, cache invalidation, and authenticated updates.
+- 昵称、头像、主题、默认计时设置和账号操作。
+- 学习文件上传、表单、主题 Context、缓存失效和带认证的资料更新。
 
-## 5. Visual Direction
+## 5. 视觉设计方向
 
-The approved direction is **Adventure Console**:
+已确认采用 **Adventure Console（冒险控制台）** 方向：
 
-- Default dark appearance built from deep navy surfaces.
-- Fluorescent green for progress and primary actions.
-- Amber for rewards, urgency, and quest highlights.
-- Teal, violet, and coral as restrained category accents.
-- Compact game-terminal flavor without fantasy ornamentation or visual clutter.
-- A complete light theme using the same semantic design tokens.
-- Responsive navigation: persistent sidebar on desktop and drawer/bottom-level navigation on small screens.
-- Clear keyboard focus states, semantic headings, labeled controls, reduced-motion support, and AA-level contrast targets.
+- 默认深色外观，使用深海军蓝作为主要背景和卡片色。
+- 使用荧光绿表示进度和主要操作。
+- 使用琥珀色表示奖励、紧迫状态和重点任务。
+- 青色、紫色和珊瑚色作为克制的分类强调色。
+- 保留游戏任务终端的辨识度，但避免过度幻想化装饰和视觉噪声。
+- 提供一套使用相同语义设计变量的完整浅色主题。
+- 桌面端使用固定侧边栏，小屏幕使用抽屉或底层导航。
+- 提供清晰的键盘焦点、语义化标题、控件标签、减少动画选项，并以 WCAG AA 对比度为目标。
 
-## 6. Technical Architecture
+## 6. 技术架构
 
-The repository will be an npm-workspaces TypeScript monorepo:
+代码仓库采用 npm workspaces 管理的 TypeScript Monorepo：
 
 ```text
 lifequest/
 ├── apps/
-│   ├── web/                 # Vite + React client
+│   ├── web/                 # Vite + React 前端
 │   └── api/                 # Node.js + Express REST API
 ├── packages/
-│   └── shared/              # DTOs, enums, constants, and Zod schemas
-├── docs/                    # Architecture and learning guides
-├── docker-compose.yml       # Local MySQL services
-└── package.json             # Root scripts and workspace configuration
+│   └── shared/              # DTO、枚举、常量和 Zod Schema
+├── docs/                    # 架构与学习文档
+├── docker-compose.yml       # 本地 MySQL 服务
+└── package.json             # 根脚本和工作区配置
 ```
 
-### Web Application
+### 6.1 Web 前端
 
-- React 19 with TypeScript and Vite.
-- React Router for route layout, URL state, protected routes, and not-found handling.
-- TanStack Query for all server state, request deduplication, caching, mutations, retries, and invalidation.
-- Zustand only for genuine client state such as the focus timer and small cross-page UI preferences.
-- React Hook Form and Zod for typed forms.
-- Tailwind CSS and shadcn/ui components built on accessible primitives.
-- Recharts for analytics and Lucide for icons.
-- `date-fns` for date calculations and formatting.
+- React 19、TypeScript 和 Vite。
+- React Router 负责页面布局、URL 状态、受保护路由和 404 处理。
+- TanStack Query 管理全部服务端状态，包括请求去重、缓存、Mutation、重试和缓存失效。
+- Zustand 只管理真正的客户端状态，例如专注计时器和少量跨页面 UI 偏好。
+- React Hook Form 和 Zod 提供类型安全的表单能力。
+- Tailwind CSS 和基于可访问性基础组件构建的 shadcn/ui。
+- Recharts 负责数据图表，Lucide 提供图标。
+- `date-fns` 负责日期计算和格式化。
 
-The client will follow a feature-first structure. Shared primitives live under `components`, while each feature owns its API hooks, components, types, and utilities. Cross-feature composition occurs at the application or route level.
+前端使用按功能组织的目录结构。通用基础组件放在 `components` 中，每个功能模块自行管理 API Hooks、业务组件、类型和工具。跨功能组合只在应用层或路由层完成。
 
-### API Application
+### 6.2 API 后端
 
-- Node.js and Express with strict TypeScript.
-- Routes map HTTP endpoints to thin controllers.
-- Middleware handles authentication, authorization, validation, rate limiting, and request IDs.
-- Controllers translate HTTP input and output only.
-- Services contain business rules and transaction boundaries.
-- Prisma provides typed MySQL access and migrations.
-- Zod validates environment variables and incoming request data.
-- Helmet, CORS credential rules, bcrypt password hashing, and structured logging provide baseline security and diagnostics.
+- Node.js、Express 和严格模式 TypeScript。
+- Route 把 HTTP 端点映射到轻量 Controller。
+- Middleware 负责认证、授权、输入校验、限流和请求 ID。
+- Controller 只处理 HTTP 输入输出转换。
+- Service 包含业务规则和数据库事务边界。
+- Prisma 提供类型安全的 MySQL 访问和数据库迁移。
+- Zod 校验环境变量和传入请求数据。
+- Helmet、带凭据的 CORS 规则、bcrypt 密码哈希和结构化日志提供基础安全与诊断能力。
 
-### Shared Package
+### 6.3 共享包
 
-The shared package exposes request/response DTO schemas, enums, validation rules, and safe constants. It does not expose server implementation details or Prisma models to the web application.
+共享包对前后端公开请求/响应 DTO Schema、枚举、校验规则和安全的常量。共享包不会向前端暴露后端实现细节或 Prisma 数据模型。
 
-## 7. State Ownership and Data Flow
+## 7. 状态归属与数据流
 
-- URL state owns shareable filters, search text, sorting, and page numbers.
-- Local React state owns component-specific interaction state such as an open dialog.
-- React Hook Form owns in-progress form values and validation state.
-- TanStack Query owns remote entities and aggregated dashboard data.
-- Zustand owns the resumable focus-timer state and no server entity data.
-- MySQL is the source of truth for users, quests, check-ins, sessions, XP, and achievements.
+- URL 状态负责可分享的筛选、搜索、排序和页码。
+- React 局部状态负责组件内部的交互状态，例如对话框是否打开。
+- React Hook Form 负责编辑中的表单值和校验状态。
+- TanStack Query 负责远程实体和仪表盘聚合数据。
+- Zustand 只负责可恢复的专注计时器状态，不保存任何服务端实体。
+- MySQL 是用户、任务、打卡、专注记录、经验值和成就的最终数据源。
 
-Example task-completion flow:
+完成任务的数据流示例：
 
-1. The user marks a task complete.
-2. A TanStack Query mutation sends the authenticated request.
-3. Authentication and Zod middleware validate the user and payload.
-4. The task service verifies ownership and current status.
-5. A database transaction completes the task, creates an XP ledger entry, updates cached total XP, evaluates achievements, and commits together.
-6. The API returns the updated task, XP delta, level, and newly unlocked achievements.
-7. The client updates or invalidates the affected task, dashboard, profile, and achievement queries.
-8. The interface shows a toast and reduced-motion-aware XP feedback.
+1. 用户把任务标记为完成。
+2. TanStack Query Mutation 发送带认证的请求。
+3. 认证和 Zod 中间件校验用户及请求数据。
+4. Task Service 校验数据所有权和当前任务状态。
+5. 数据库事务同时完成任务、创建经验流水、更新缓存的总经验值、判断成就并统一提交。
+6. API 返回更新后的任务、经验增量、等级和新解锁的成就。
+7. 前端更新或使任务、仪表盘、个人资料和成就相关缓存失效。
+8. 界面显示 Toast，并根据用户的减少动画设置显示经验反馈。
 
-Duplicate completion requests are idempotent at the service and database constraint level and cannot award XP twice.
+重复的任务完成请求在 Service 和数据库约束层都具备幂等性，不能重复获得经验值。
 
-## 8. Data Model
+## 8. 数据模型
 
-### User
+### 8.1 User（用户）
 
-Stores identity, password hash, profile fields, cached total XP, level, and user preferences. Email is unique and normalized.
+保存身份信息、密码哈希、个人资料、缓存的总经验值、等级和用户偏好。邮箱经过规范化处理并保持唯一。
 
-### AuthSession
+### 8.2 AuthSession（认证会话）
 
-Stores a hash of each refresh token, expiry, creation, and revocation metadata. Refresh rotation revokes the previous token.
+保存 Refresh Token 的哈希值、过期时间、创建时间和撤销信息。刷新令牌轮换时撤销上一枚令牌。
 
-### Goal
+### 8.3 Goal（目标）
 
-Belongs to a user and stores title, description, status, color, target date, and timestamps.
+属于某个用户，保存标题、描述、状态、颜色、目标日期和时间戳。
 
-### Task
+### 8.4 Task（任务）
 
-Belongs to a user and optionally a goal. Stores title, description, priority, status, tags, due date, XP reward, and completion time.
+属于某个用户，也可以选择关联一个目标。保存标题、描述、优先级、状态、标签、截止日期、经验奖励和完成时间。
 
-### Habit
+### 8.5 Habit（习惯）
 
-Belongs to a user and stores name, schedule type, target weekdays or weekly target, XP reward, active state, and display metadata.
+属于某个用户，保存名称、周期类型、目标星期或每周次数、经验奖励、启用状态和展示信息。
 
-### HabitCheckin
+### 8.6 HabitCheckin（习惯打卡）
 
-Belongs to a habit and user. Stores the check-in date and awarded XP. A unique constraint on habit and local date prevents duplicate rewards.
+属于某个习惯和用户，保存打卡日期及所获经验。通过习惯和本地日期的唯一约束阻止重复奖励。
 
-### FocusSession
+### 8.7 FocusSession（专注记录）
 
-Belongs to a user and optionally a task. Stores planned duration, actual duration, status, start/end timestamps, and awarded XP.
+属于某个用户，也可以选择关联一个任务。保存计划时长、实际时长、状态、开始/结束时间和所获经验。
 
-### XpTransaction
+### 8.8 XpTransaction（经验流水）
 
-An immutable ledger entry with user, amount, source type, source record ID, and timestamp. A unique source constraint prevents duplicate awards.
+不可修改的流水记录，包含用户、经验数量、来源类型、来源记录 ID 和时间戳。唯一来源约束用于阻止重复奖励。
 
-### Achievement and UserAchievement
+### 8.9 Achievement 与 UserAchievement（成就及用户成就）
 
-`Achievement` is seeded reference data describing a stable achievement key and threshold. `UserAchievement` records when a specific user unlocked it, with a unique user/achievement pair.
+`Achievement` 是种子数据，保存稳定的成就标识和阈值；`UserAchievement` 记录某位用户解锁成就的时间，并通过用户与成就的组合唯一约束防止重复解锁。
 
-## 9. Authentication and Authorization
+## 9. 身份认证与权限控制
 
-- Passwords are hashed with bcrypt and are never returned or logged.
-- A short-lived access token and rotating refresh token are stored in `HttpOnly`, `Secure` in production, and `SameSite` cookies.
-- The client sends credentialed requests and never reads token values.
-- Refresh is attempted once after an authentication failure; a failed refresh clears session state and returns to login.
-- Every user-owned resource query includes the authenticated user ID. Knowing another resource ID never grants access.
-- Authentication routes are rate-limited, request bodies are size-limited, and production CORS origins are explicit.
+- 密码使用 bcrypt 哈希，任何响应和日志都不能返回密码。
+- 短有效期 Access Token 和可轮换 Refresh Token 存放在 `HttpOnly` Cookie 中；生产环境启用 `Secure`，并设置合适的 `SameSite` 策略。
+- 前端发送带凭据的请求，但永远不能读取 Token 值。
+- 认证失败后只尝试刷新一次；刷新失败后清除会话状态并返回登录页。
+- 所有用户资源查询都必须包含当前认证用户 ID。即使知道其他用户的资源 ID，也不能获得访问权限。
+- 认证接口启用限流，请求体限制大小，生产环境明确配置允许的 CORS 来源。
 
-## 10. API Conventions
+## 10. API 约定
 
-- REST routes are versioned under `/api/v1`.
-- Collection endpoints use query parameters for search, filters, sorting, and pagination.
-- Successful list responses include items and pagination metadata.
-- Mutating endpoints return the resource state needed to update the UI.
-- Expected errors use a stable structure:
+- REST 接口统一放在 `/api/v1` 路径下。
+- 集合接口通过查询参数接收搜索、筛选、排序和分页条件。
+- 列表响应包含数据项和分页元信息。
+- 写操作返回前端更新界面所需的最新资源状态。
+- 可预期错误采用稳定结构：
 
 ```json
 {
   "error": {
     "code": "TASK_ALREADY_COMPLETED",
-    "message": "This task is already complete.",
+    "message": "该任务已经完成。",
     "details": {},
     "requestId": "request-id"
   }
 }
 ```
 
-- Error codes, rather than English messages, drive client behavior and localization-safe logic.
+- 前端行为由稳定的错误代码驱动，而不是依赖具体的中文或英文错误文本。
 
-## 11. Error Handling
+## 11. 错误处理
 
-- Client and server both validate forms, but server validation is authoritative.
-- The API distinguishes invalid input, unauthenticated access, forbidden access, missing resources, business conflicts, rate limits, and unexpected failures.
-- A central Express error middleware maps known errors and hides internal stack traces in production.
-- Each screen includes loading, empty, recoverable error, and success states.
-- Query retries are limited to transient failures and never blindly retry validation or authorization errors.
-- React Error Boundaries handle unexpected render failures; ordinary request errors remain local to the affected screen.
-- Structured logs include a request ID and exclude passwords, raw tokens, cookies, and private request bodies.
+- 前端和后端都校验表单，但后端校验结果具有最终权威性。
+- API 明确区分输入无效、未登录、无权限、资源不存在、业务冲突、请求过多和意外错误。
+- Express 统一错误中间件负责映射已知错误，并在生产环境隐藏内部堆栈信息。
+- 每个页面都包含加载、空数据、可恢复错误和成功状态。
+- Query 只对临时性故障执行有限重试，不会盲目重试校验或权限错误。
+- React Error Boundary 处理意外渲染失败；普通请求错误由受影响的局部页面处理。
+- 结构化日志包含请求 ID，但排除密码、原始 Token、Cookie 和私密请求内容。
 
-## 12. Testing Strategy
+## 12. 测试策略
 
-### Unit Tests
+### 12.1 单元测试
 
-Vitest covers date utilities, XP/level calculations, streak rules, custom Hooks, reducers or stores, and service-level domain rules.
+使用 Vitest 测试日期工具、经验和等级计算、连续打卡规则、自定义 Hook、Reducer 或 Store，以及 Service 层业务规则。
 
-### Component Tests
+### 12.2 组件测试
 
-React Testing Library and MSW cover authentication forms, protected routing, task and habit interactions, loading and empty states, errors, and accessible keyboard behavior.
+使用 React Testing Library 和 MSW 测试认证表单、受保护路由、任务和习惯交互、加载与空状态、错误反馈和键盘可访问性。
 
-### API Integration Tests
+### 12.3 API 集成测试
 
-Supertest runs the Express application against a dedicated MySQL test database. Tests cover registration, login, refresh rotation, CRUD, ownership isolation, validation, transaction rollback, and duplicate XP prevention.
+使用 Supertest 让 Express 应用连接独立的 MySQL 测试数据库。覆盖注册、登录、刷新令牌轮换、CRUD、数据所有权隔离、输入校验、事务回滚和防止重复发放经验值。
 
-### End-to-End Tests
+### 12.4 端到端测试
 
-Playwright covers the critical public demonstration path: register, create a goal, add and complete a task, observe XP growth, check in a habit, and inspect analytics.
+使用 Playwright 覆盖用于公开演示的关键流程：注册、创建目标、新增并完成任务、观察经验增长、习惯打卡和查看数据分析。
 
-### Continuous Integration
+### 12.5 持续集成
 
-GitHub Actions runs formatting checks, ESLint, TypeScript checks, unit tests, integration tests, and production builds. CI uses a MySQL service container and never relies on a developer's local database.
+GitHub Actions 自动执行格式检查、ESLint、TypeScript 类型检查、单元测试、集成测试和生产构建。CI 使用 MySQL Service Container，不依赖开发者本机数据库。
 
-## 13. Documentation and Teaching Aids
+## 13. 文档与学习辅助
 
-The repository will include:
+仓库将包含：
 
-- A polished README with screenshots, feature list, architecture overview, local setup, scripts, test instructions, and deployment notes.
-- `docs/learning-path.md`, ordering source modules from beginner to advanced.
-- `docs/react-concepts.md`, mapping React syntax and Hooks to concrete project files.
-- `docs/api.md`, documenting authentication, endpoint conventions, and example requests.
-- `.env.example`, seed credentials, and deterministic demo data.
-- Focused comments only where the reason is not obvious; comments will explain decisions rather than restate code.
+- 精心编写的 README，包括截图、功能列表、架构概览、本地运行、脚本、测试和部署说明。
+- `docs/learning-path.md`：按从入门到进阶的顺序组织源码阅读路线。
+- `docs/react-concepts.md`：把 React 语法和 Hooks 映射到项目中的具体文件。
+- `docs/api.md`：说明认证、接口约定和请求示例。
+- `.env.example`、演示账号说明和可重复生成的种子数据。
+- 只在原因不明显的地方添加注释；注释解释设计原因，不重复描述代码表面行为。
 
-## 14. Delivery and Deployment Shape
+## 14. 本地运行与部署形态
 
-- `docker compose up` starts local MySQL services.
-- Root scripts install, develop, test, lint, type-check, build, migrate, and seed the workspaces consistently.
-- Web and API builds remain independently deployable.
-- Production configuration is environment-driven; secrets are never committed.
-- The repository will be ready to push to the user's GitHub account and suitable for adding a public web/API deployment later without changing application boundaries.
+- `docker compose up` 启动本地 MySQL 服务。
+- 根目录脚本统一管理各工作区的安装、开发、测试、代码检查、类型检查、构建、数据库迁移和种子数据。
+- Web 和 API 保持独立构建、独立部署的能力。
+- 生产配置完全由环境变量驱动，任何密钥都不能提交到仓库。
+- 仓库可以直接推送到用户自己的 GitHub 账号；将来增加公开 Web/API 部署时不需要改变现有应用边界。
 
-## 15. Acceptance Criteria
+## 15. 验收标准
 
-The first version is complete when:
+满足以下条件后，首版项目才算完成：
 
-- A new developer can follow the README and run web, API, and MySQL locally.
-- Users can register, log in, refresh a session, log out, and only access their own data.
-- Goals, tasks, habits, check-ins, and focus sessions persist in MySQL.
-- Completing eligible actions awards XP exactly once and unlocks deterministic achievements.
-- Dashboard and analytics views update after mutations without a full-page reload.
-- All defined pages have responsive, keyboard-accessible loading, empty, error, and success states.
-- Formatting, linting, type checking, automated tests, and production builds pass in CI.
-- Learning documents point to real, working examples of the React concepts promised by the project.
+- 新开发者能够按照 README 在本地运行 Web、API 和 MySQL。
+- 用户可以注册、登录、刷新会话和退出，并且只能访问自己的数据。
+- 目标、任务、习惯、打卡和专注记录都持久化到 MySQL。
+- 符合条件的操作只发放一次经验值，并能按确定规则解锁成就。
+- Mutation 完成后，仪表盘和数据分析无需刷新整页即可更新。
+- 所有规划页面都具有响应式、键盘可访问的加载、空数据、错误和成功状态。
+- 格式检查、ESLint、类型检查、自动化测试和生产构建在 CI 中全部通过。
+- 学习文档能够指向项目内真实、可运行的 React 知识示例。
