@@ -89,7 +89,7 @@
 ├── eslint.config.js
 ├── package.json
 ├── tsconfig.base.json
-└── vitest.workspace.ts
+└── vitest.config.ts
 ```
 
 ---
@@ -99,7 +99,7 @@
 **文件：**
 - 创建：`package.json`
 - 创建：`tsconfig.base.json`
-- 创建：`vitest.workspace.ts`
+- 创建：`vitest.config.ts`
 - 创建：`packages/shared/package.json`
 - 创建：`packages/shared/tsconfig.json`
 - 创建：`packages/shared/src/index.ts`
@@ -131,25 +131,59 @@ npm create vite@latest apps/web -- --template react-ts
 {
   "name": "lifequest",
   "private": true,
+  "type": "module",
   "engines": { "node": ">=24 <25" },
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev": "npm run dev --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
-    "test": "vitest --workspace vitest.workspace.ts",
+    "test": "vitest --config vitest.config.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"
   }
 }
 ```
 
+根 `vitest.config.ts` 使用 Vitest 4 的 `test.projects` 配置 API：
+
+```ts
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    projects: [
+      {
+        test: {
+          name: "api",
+          root: "./apps/api",
+          environment: "node",
+          include: ["tests/**/*.test.ts"]
+        }
+      },
+      {
+        test: {
+          name: "web",
+          root: "./apps/web",
+          environment: "jsdom",
+          include: ["src/**/*.test.tsx"],
+          setupFiles: ["./src/test/setup.ts"]
+        }
+      }
+    ]
+  }
+});
+```
+
+在根 `.gitignore` 中添加 `apps/*/dist/` 和 `packages/*/dist/`，以显式忽略各工作区的构建产物。
+
 创建 `apps/api/package.json` 和 `packages/shared/package.json` 后安装依赖：
 
 ```bash
 npm install
+npm install -D vitest@^4
 npm install -w apps/api express cors helmet cookie-parser
-npm install -D -w apps/api typescript tsx vitest supertest @types/express @types/cors @types/cookie-parser @types/supertest
-npm install -D -w apps/web vitest jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event
+npm install -D -w apps/api typescript tsx vitest@^4 supertest @types/express @types/cors @types/cookie-parser @types/supertest
+npm install -D -w apps/web vitest@^4 jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event
 ```
 
 - [ ] **Step 2：写失败的 API 和 Web 冒烟测试**
@@ -216,8 +250,8 @@ export function createApp(): Express {
 - [ ] **Step 6：提交最小闭环**
 
 ```bash
-git add package.json package-lock.json tsconfig.base.json vitest.workspace.ts apps packages .gitignore
-git commit -m "chore: scaffold LifeQuest workspaces"
+git add package.json package-lock.json tsconfig.base.json vitest.config.ts apps packages .gitignore
+git commit -m "构建：初始化 LifeQuest 工作区"
 ```
 
 ---

@@ -2,6 +2,8 @@
 node_modules/
 dist/
 coverage/
+apps/*/dist/
+packages/*/dist/
 
 # Environment and local files
 .env
