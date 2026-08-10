@@ -153,17 +153,17 @@ export default defineConfig({
   test: {
     projects: [
       {
+        root: "./apps/api",
         test: {
           name: "api",
-          root: "./apps/api",
           environment: "node",
           include: ["tests/**/*.test.ts"]
         }
       },
       {
+        root: "./apps/web",
         test: {
           name: "web",
-          root: "./apps/web",
           environment: "jsdom",
           include: ["src/**/*.test.tsx"],
           setupFiles: ["./src/test/setup.ts"]
