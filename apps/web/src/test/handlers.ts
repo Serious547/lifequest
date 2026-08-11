@@ -14,4 +14,17 @@ export const handlers = [
   http.get("*/api/v1/auth/me", () =>
     HttpResponse.json({ data: { user: publicUser } }),
   ),
+  http.post("*/api/v1/auth/refresh", () =>
+    HttpResponse.json(
+      {
+        error: {
+          code: "INVALID_SESSION",
+          message: "登录会话已失效。",
+          details: {},
+          requestId: "request-refresh",
+        },
+      },
+      { status: 401 },
+    ),
+  ),
 ];

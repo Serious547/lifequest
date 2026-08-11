@@ -3,7 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ApiClientError, httpClient } from "../../../lib/http-client";
 import { publicUser } from "../../../test/handlers";
-import { TestProviders } from "../../../test/render";
+import { TestProviders } from "../../../test/providers";
 import { server } from "../../../test/server";
 import { useCurrentUser } from "./use-current-user";
 

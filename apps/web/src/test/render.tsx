@@ -1,22 +1,15 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { PropsWithChildren } from "react";
-import { useState } from "react";
+import { render } from "@testing-library/react";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { routes } from "../app/router";
+import { TestProviders } from "./providers";
 
-function createTestQueryClient(): QueryClient {
-  return new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-        gcTime: Number.POSITIVE_INFINITY,
-      },
-      mutations: { retry: false },
-    },
+export function renderApp(initialEntry: string, state?: unknown) {
+  const router = createMemoryRouter(routes, {
+    initialEntries: state === undefined ? [initialEntry] : [{ pathname: initialEntry, state }],
   });
-}
 
-export function TestProviders({ children }: PropsWithChildren) {
-  const [queryClient] = useState(createTestQueryClient);
-  return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
+  return {
+    router,
+    ...render(<RouterProvider router={router} />, { wrapper: TestProviders }),
+  };
 }
