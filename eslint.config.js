@@ -10,7 +10,7 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/dist/**",
       "**/coverage/**",
-      "apps/api/src/generated/**",
+      "apps/api/src/generated/prisma/**",
       "apps/web/src/components/ui/**",
       "**/playwright-report/**",
       "**/test-results/**",
@@ -20,7 +20,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["**/*.{js,ts,tsx}"],
+    files: ["**/*.{js,mjs,cjs,ts,tsx}"],
     languageOptions: {
       globals: {
         ...globals.browser,

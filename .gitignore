@@ -6,6 +6,7 @@ playwright-report/
 test-results/
 apps/*/dist/
 packages/*/dist/
+/apps/api/src/generated/prisma/
 
 # Environment and local files
 .env

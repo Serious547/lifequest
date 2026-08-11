@@ -90,6 +90,8 @@ cp .env.test.example .env.test
 
 Chromium 只用于真实浏览器 E2E；如果暂时只学习组件测试，可以稍后再安装。
 
+`npm ci` 的项目级 `postinstall` 会使用安全的 `.env.example` 自动生成 Prisma Client，不会连接数据库。修改 Prisma Schema 后，也可以手动重新运行下面的 `db:generate` 命令。
+
 修改 `.env` 和 `.env.test` 中的占位密码。`JWT_ACCESS_SECRET` 至少 32 个字符；真实密码和 Token 不要提交到 Git。
 
 默认连接如下：
@@ -122,7 +124,7 @@ npm run db:deploy -w apps/api
 npm run db:test:deploy -w apps/api
 ```
 
-`db:deploy` 使用 `.env` 连接开发库；`db:test:deploy` 明确使用 `.env.test` 连接 3307 测试库。它们都运行幂等的 `prisma migrate deploy`，不会清空数据库。
+`db:generate` 只生成被 Git 忽略的本地 Client；`db:deploy` 使用 `.env` 连接开发库；`db:test:deploy` 明确使用 `.env.test` 连接 3307 测试库。两个 deploy 命令都运行幂等的 `prisma migrate deploy`，不会清空数据库。
 
 ### 5. 同时启动 API 和 Web
 
@@ -171,7 +173,7 @@ E2E 每次使用唯一邮箱，只执行 `prisma migrate deploy`，不会自动�
 | `npm run format`                                | 用 Prettier 格式化手写文件   |
 | `npm run format:check`                          | 只检查格式，不修改文件       |
 | `npm run lint`                                  | 对手写 TS/TSX/JS 运行 ESLint |
-| `npm run verify`                                | 执行完整质量门槛             |
+| `npm run verify`                                | 执行质量门槛并检查生成目录   |
 | `npm run db:generate -w apps/api`               | 生成 Prisma Client           |
 | `npm run db:deploy -w apps/api`                 | 向开发库应用已有迁移         |
 | `npm run db:migrate -w apps/api -- --name 名称` | 开发新迁移                   |
