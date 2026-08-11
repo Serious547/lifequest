@@ -55,4 +55,10 @@ describe("Database test cleanup", () => {
       "Refusing to clear a non-test database"
     );
   });
+
+  it("refuses to clear any test database other than lifequest_test", () => {
+    expect(() => assertTestDatabaseName("another_test")).toThrow(
+      "Refusing to clear a non-test database"
+    );
+  });
 });

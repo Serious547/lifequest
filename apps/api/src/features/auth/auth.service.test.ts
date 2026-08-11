@@ -100,6 +100,40 @@ describe("AuthService", () => {
     ).rejects.toMatchObject({ code: "EMAIL_ALREADY_EXISTS" });
   });
 
+  it("does not report a refresh-token uniqueness conflict as a duplicate email", async () => {
+    const fixedRefreshToken = "fixed-refresh-token";
+    const existingUser = await prisma.user.create({
+      data: {
+        name: "Existing",
+        email: "existing@example.com",
+        passwordHash: "hash"
+      }
+    });
+    await prisma.authSession.create({
+      data: {
+        userId: existingUser.id,
+        refreshTokenHash: hashRefreshToken(fixedRefreshToken),
+        expiresAt: new Date("2026-09-09T00:00:00.000Z")
+      }
+    });
+    const collisionService = new AuthService(
+      prisma,
+      accessSecret,
+      () => fixedNow,
+      () => fixedRefreshToken
+    );
+
+    await expect(
+      collisionService.register(
+        {
+          ...validRegistration,
+          email: "new-user@example.com"
+        },
+        metadata
+      )
+    ).rejects.toMatchObject({ code: "P2002" });
+  });
+
   it("logs in with the correct password and creates another session", async () => {
     await service.register(validRegistration, metadata);
 

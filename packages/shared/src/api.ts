@@ -6,6 +6,7 @@ export const apiErrorCodeSchema = z.enum([
   "INVALID_CREDENTIALS",
   "EMAIL_ALREADY_EXISTS",
   "INVALID_SESSION",
+  "RATE_LIMITED",
   "NOT_FOUND",
   "INTERNAL_ERROR",
 ]);

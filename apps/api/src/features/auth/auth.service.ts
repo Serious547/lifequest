@@ -44,7 +44,8 @@ export class AuthService {
   constructor(
     private readonly database: PrismaClient,
     private readonly accessSecret: Uint8Array,
-    private readonly now: () => Date = () => new Date()
+    private readonly now: () => Date = () => new Date(),
+    private readonly refreshTokenFactory: () => string = createRefreshToken
   ) {}
 
   async register(
@@ -52,7 +53,7 @@ export class AuthService {
     metadata: SessionMetadata
   ): Promise<AuthResult> {
     const passwordHash = await hash(input.password, PASSWORD_COST);
-    const refreshToken = createRefreshToken();
+    const refreshToken = this.refreshTokenFactory();
     const refreshTokenHash = hashRefreshToken(refreshToken);
     const now = this.now();
 
@@ -84,7 +85,8 @@ export class AuthService {
     } catch (error: unknown) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2002"
+        error.code === "P2002" &&
+        error.meta?.modelName === "User"
       ) {
         throw new AuthError(
           "EMAIL_ALREADY_EXISTS",
@@ -118,7 +120,7 @@ export class AuthService {
       );
     }
 
-    const refreshToken = createRefreshToken();
+    const refreshToken = this.refreshTokenFactory();
     const now = this.now();
 
     await this.database.authSession.create({
@@ -139,7 +141,7 @@ export class AuthService {
     metadata: SessionMetadata
   ): Promise<AuthResult> {
     const oldRefreshTokenHash = hashRefreshToken(rawRefreshToken);
-    const newRefreshToken = createRefreshToken();
+    const newRefreshToken = this.refreshTokenFactory();
     const newRefreshTokenHash = hashRefreshToken(newRefreshToken);
     const now = this.now();
 
@@ -198,6 +200,13 @@ export class AuthService {
         revokedAt: null
       },
       data: { revokedAt: this.now() }
+    });
+  }
+
+  async getCurrentUser(userId: string): Promise<PublicUser | null> {
+    return this.database.user.findUnique({
+      where: { id: userId },
+      select: publicUserSelect
     });
   }
 

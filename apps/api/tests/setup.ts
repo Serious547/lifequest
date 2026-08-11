@@ -16,9 +16,9 @@ const databaseName = databaseUrl.pathname.slice(1);
 if (
   databaseUrl.hostname !== "127.0.0.1" ||
   databaseUrl.port !== "3307" ||
-  !databaseName.endsWith("_test")
+  databaseName !== "lifequest_test"
 ) {
   throw new Error(
-    "Refusing to run API tests outside 127.0.0.1:3307/*_test"
+    "Refusing to run API tests outside 127.0.0.1:3307/lifequest_test"
   );
 }

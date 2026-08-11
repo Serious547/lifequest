@@ -1,0 +1,13 @@
+import type { ApiErrorCode } from "@lifequest/shared";
+
+export class AppError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: ApiErrorCode,
+    message: string,
+    readonly details: Record<string, unknown> = {}
+  ) {
+    super(message);
+    this.name = "AppError";
+  }
+}
