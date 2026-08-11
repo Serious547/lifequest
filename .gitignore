@@ -9,6 +9,7 @@ packages/*/dist/
 .env
 .env.*
 !.env.example
+!.env.test.example
 *.log
 .DS_Store
 
