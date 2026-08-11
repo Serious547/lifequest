@@ -1,7 +1,4 @@
-import type {
-  ApiErrorCode,
-  PublicUser
-} from "@lifequest/shared";
+import type { ApiErrorCode, PublicUser } from "@lifequest/shared";
 
 export type AuthErrorCode = Extract<
   ApiErrorCode,

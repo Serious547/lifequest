@@ -308,7 +308,11 @@
   left: calc(16.666% - 0.4rem);
   height: 1px;
   content: "";
-  background: repeating-linear-gradient(90deg, var(--border) 0 8px, transparent 8px 13px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border) 0 8px,
+    transparent 8px 13px
+  );
 }
 
 .quest-route li {
@@ -338,7 +342,9 @@
 .quest-route li.active .route-node {
   border-color: var(--signal);
   background: var(--signal);
-  box-shadow: 0 0 0 5px rgba(183, 243, 74, 0.12), 0 0 22px rgba(183, 243, 74, 0.28);
+  box-shadow:
+    0 0 0 5px rgba(183, 243, 74, 0.12),
+    0 0 22px rgba(183, 243, 74, 0.28);
   animation: route-pulse 2.4s ease-in-out infinite;
 }
 
@@ -844,22 +850,44 @@
 }
 
 @keyframes briefing-in {
-  from { opacity: 0; transform: translateY(1.25rem); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes signal-pulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes route-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(183, 243, 74, 0.1), 0 0 16px rgba(183, 243, 74, 0.18); }
-  50% { box-shadow: 0 0 0 7px rgba(183, 243, 74, 0.04), 0 0 28px rgba(183, 243, 74, 0.34); }
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px rgba(183, 243, 74, 0.1),
+      0 0 16px rgba(183, 243, 74, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(183, 243, 74, 0.04),
+      0 0 28px rgba(183, 243, 74, 0.34);
+  }
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 900px) {

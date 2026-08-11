@@ -31,8 +31,8 @@ export function createApp(options: CreateAppOptions = {}): Express {
     cors({
       origin: env.WEB_ORIGIN,
       credentials: true,
-      methods: ["GET", "POST", "OPTIONS"]
-    })
+      methods: ["GET", "POST", "OPTIONS"],
+    }),
   );
   app.use(express.json({ limit: "32kb" }));
   app.use(cookieParser());
@@ -44,8 +44,8 @@ export function createApp(options: CreateAppOptions = {}): Express {
     createAuthRouter(
       authController,
       createAuthenticate(accessSecret),
-      createAuthRateLimit()
-    )
+      createAuthRateLimit(),
+    ),
   );
   app.use(notFound);
   app.use(errorHandler);

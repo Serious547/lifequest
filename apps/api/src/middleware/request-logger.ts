@@ -9,19 +9,19 @@ const sensitivePaths = [
   "req.body.password",
   "req.body.accessToken",
   "req.body.refreshToken",
-  "res.headers[\"set-cookie\"]"
+  'res.headers["set-cookie"]',
 ];
 
 export function createRequestLogger(
-  stream?: DestinationStream
+  stream?: DestinationStream,
 ): RequestHandler {
   const logger = pino(
     {
       base: undefined,
       level: env.NODE_ENV === "test" && !stream ? "silent" : "info",
-      redact: { paths: sensitivePaths, remove: true }
+      redact: { paths: sensitivePaths, remove: true },
     },
-    stream
+    stream,
   );
 
   return pinoHttp({
@@ -32,12 +32,12 @@ export function createRequestLogger(
           id: request.id,
           method: request.method,
           path: request.url?.split("?", 1)[0],
-          remoteAddress: request.remoteAddress
+          remoteAddress: request.remoteAddress,
         };
       },
       res(response) {
         return { statusCode: response.statusCode };
-      }
-    }
+      },
+    },
   });
 }

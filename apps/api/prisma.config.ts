@@ -9,6 +9,6 @@ export default defineConfig({
   migrations: { path: "prisma/migrations" },
   datasource: {
     url: prismaEnv("DATABASE_URL"),
-    shadowDatabaseUrl: prismaEnv("SHADOW_DATABASE_URL")
-  }
+    shadowDatabaseUrl: prismaEnv("SHADOW_DATABASE_URL"),
+  },
 });

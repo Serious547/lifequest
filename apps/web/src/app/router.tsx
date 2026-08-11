@@ -10,7 +10,11 @@ export const routes: RouteObject[] = [
   { path: "/", element: <Navigate replace to="/app" /> },
   { path: "/login", Component: LoginPage },
   { path: "/register", Component: RegisterPage },
-  { path: "/app", Component: ProtectedAppLayout, children: [{ index: true, Component: DashboardPage }] },
+  {
+    path: "/app",
+    Component: ProtectedAppLayout,
+    children: [{ index: true, Component: DashboardPage }],
+  },
   { path: "*", Component: NotFoundPage },
 ];
 

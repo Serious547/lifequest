@@ -16,8 +16,8 @@ export default defineConfig({
           environment: "node",
           fileParallelism: false,
           include: ["tests/**/*.test.ts", "src/**/*.test.ts"],
-          setupFiles: ["./tests/setup.ts"]
-        }
+          setupFiles: ["./tests/setup.ts"],
+        },
       },
       {
         root: "./apps/web",
@@ -30,17 +30,17 @@ export default defineConfig({
           name: "web",
           environment: "jsdom",
           include: ["src/**/*.test.tsx"],
-          setupFiles: ["./src/test/setup.ts"]
-        }
+          setupFiles: ["./src/test/setup.ts"],
+        },
       },
       {
         root: "./packages/shared",
         test: {
           name: "shared",
           environment: "node",
-          include: ["src/**/*.test.ts"]
-        }
-      }
-    ]
-  }
+          include: ["src/**/*.test.ts"],
+        },
+      },
+    ],
+  },
 });

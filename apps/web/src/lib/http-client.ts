@@ -78,10 +78,7 @@ function apiError(response: Response, body: unknown): ApiClientError {
 }
 
 function refreshSession(requestGeneration: number): Promise<void> {
-  if (
-    latestRefreshCycle &&
-    latestRefreshCycle.generation > requestGeneration
-  ) {
+  if (latestRefreshCycle && latestRefreshCycle.generation > requestGeneration) {
     return latestRefreshCycle.promise;
   }
 

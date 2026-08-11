@@ -55,5 +55,4 @@ function Button({
   )
 }
 
-// oxlint-disable-next-line react/only-export-components -- shadcn keeps reusable variants beside the component.
 export { Button, buttonVariants }

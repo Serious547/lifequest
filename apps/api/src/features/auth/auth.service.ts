@@ -1,22 +1,15 @@
-import type {
-  LoginInput,
-  PublicUser,
-  RegisterInput
-} from "@lifequest/shared";
+import type { LoginInput, PublicUser, RegisterInput } from "@lifequest/shared";
 import { compare, hash } from "bcrypt";
-import {
-  Prisma,
-  type PrismaClient
-} from "../../generated/prisma/client.js";
+import { Prisma, type PrismaClient } from "../../generated/prisma/client.js";
 import {
   createRefreshToken,
   hashRefreshToken,
-  signAccessToken
+  signAccessToken,
 } from "./auth.tokens.js";
 import {
   AuthError,
   type AuthResult,
-  type SessionMetadata
+  type SessionMetadata,
 } from "./auth.types.js";
 
 const PASSWORD_COST = 12;
@@ -33,7 +26,7 @@ const publicUserSelect = {
   email: true,
   avatarUrl: true,
   level: true,
-  totalXp: true
+  totalXp: true,
 } satisfies Prisma.UserSelect;
 
 type SelectedPublicUser = Prisma.UserGetPayload<{
@@ -45,12 +38,12 @@ export class AuthService {
     private readonly database: PrismaClient,
     private readonly accessSecret: Uint8Array,
     private readonly now: () => Date = () => new Date(),
-    private readonly refreshTokenFactory: () => string = createRefreshToken
+    private readonly refreshTokenFactory: () => string = createRefreshToken,
   ) {}
 
   async register(
     input: RegisterInput,
-    metadata: SessionMetadata
+    metadata: SessionMetadata,
   ): Promise<AuthResult> {
     const passwordHash = await hash(input.password, PASSWORD_COST);
     const refreshToken = this.refreshTokenFactory();
@@ -63,9 +56,9 @@ export class AuthService {
           data: {
             name: input.name,
             email: input.email,
-            passwordHash
+            passwordHash,
           },
-          select: publicUserSelect
+          select: publicUserSelect,
         });
 
         await transaction.authSession.create({
@@ -74,8 +67,8 @@ export class AuthService {
             refreshTokenHash,
             userAgent: metadata.userAgent,
             ipAddress: metadata.ipAddress,
-            expiresAt: this.refreshExpiry(now)
-          }
+            expiresAt: this.refreshExpiry(now),
+          },
         });
 
         return createdUser;
@@ -88,10 +81,7 @@ export class AuthService {
         error.code === "P2002" &&
         error.meta?.modelName === "User"
       ) {
-        throw new AuthError(
-          "EMAIL_ALREADY_EXISTS",
-          "该邮箱已被注册"
-        );
+        throw new AuthError("EMAIL_ALREADY_EXISTS", "该邮箱已被注册");
       }
 
       throw error;
@@ -100,24 +90,21 @@ export class AuthService {
 
   async login(
     input: LoginInput,
-    metadata: SessionMetadata
+    metadata: SessionMetadata,
   ): Promise<AuthResult> {
     const userWithPassword = await this.database.user.findUnique({
-      where: { email: input.email }
+      where: { email: input.email },
     });
     const passwordIsTooLong = exceedsBcryptByteLimit(input.password);
     const passwordMatches = await compare(
       input.password,
       userWithPassword && !passwordIsTooLong
         ? userWithPassword.passwordHash
-        : DUMMY_PASSWORD_HASH
+        : DUMMY_PASSWORD_HASH,
     );
 
     if (!userWithPassword || passwordIsTooLong || !passwordMatches) {
-      throw new AuthError(
-        "INVALID_CREDENTIALS",
-        "邮箱或密码不正确"
-      );
+      throw new AuthError("INVALID_CREDENTIALS", "邮箱或密码不正确");
     }
 
     const refreshToken = this.refreshTokenFactory();
@@ -129,16 +116,20 @@ export class AuthService {
         refreshTokenHash: hashRefreshToken(refreshToken),
         userAgent: metadata.userAgent,
         ipAddress: metadata.ipAddress,
-        expiresAt: this.refreshExpiry(now)
-      }
+        expiresAt: this.refreshExpiry(now),
+      },
     });
 
-    return this.createResult(this.toPublicUser(userWithPassword), refreshToken, now);
+    return this.createResult(
+      this.toPublicUser(userWithPassword),
+      refreshToken,
+      now,
+    );
   }
 
   async refresh(
     rawRefreshToken: string,
-    metadata: SessionMetadata
+    metadata: SessionMetadata,
   ): Promise<AuthResult> {
     const oldRefreshTokenHash = hashRefreshToken(rawRefreshToken);
     const newRefreshToken = this.refreshTokenFactory();
@@ -152,15 +143,11 @@ export class AuthService {
           id: true,
           revokedAt: true,
           expiresAt: true,
-          user: { select: publicUserSelect }
-        }
+          user: { select: publicUserSelect },
+        },
       });
 
-      if (
-        !session ||
-        session.revokedAt !== null ||
-        session.expiresAt <= now
-      ) {
+      if (!session || session.revokedAt !== null || session.expiresAt <= now) {
         throw this.invalidSession();
       }
 
@@ -168,9 +155,9 @@ export class AuthService {
         where: {
           id: session.id,
           revokedAt: null,
-          expiresAt: { gt: now }
+          expiresAt: { gt: now },
         },
-        data: { revokedAt: now }
+        data: { revokedAt: now },
       });
 
       if (revoked.count !== 1) {
@@ -183,8 +170,8 @@ export class AuthService {
           refreshTokenHash: newRefreshTokenHash,
           userAgent: metadata.userAgent,
           ipAddress: metadata.ipAddress,
-          expiresAt: this.refreshExpiry(now)
-        }
+          expiresAt: this.refreshExpiry(now),
+        },
       });
 
       return session.user;
@@ -197,16 +184,16 @@ export class AuthService {
     await this.database.authSession.updateMany({
       where: {
         refreshTokenHash: hashRefreshToken(rawRefreshToken),
-        revokedAt: null
+        revokedAt: null,
       },
-      data: { revokedAt: this.now() }
+      data: { revokedAt: this.now() },
     });
   }
 
   async getCurrentUser(userId: string): Promise<PublicUser | null> {
     return this.database.user.findUnique({
       where: { id: userId },
-      select: publicUserSelect
+      select: publicUserSelect,
     });
   }
 
@@ -217,12 +204,12 @@ export class AuthService {
   private async createResult(
     user: SelectedPublicUser,
     refreshToken: string,
-    now: Date
+    now: Date,
   ): Promise<AuthResult> {
     return {
       user,
       accessToken: await signAccessToken(user.id, this.accessSecret, now),
-      refreshToken
+      refreshToken,
     };
   }
 
@@ -233,14 +220,11 @@ export class AuthService {
       email: user.email,
       avatarUrl: user.avatarUrl,
       level: user.level,
-      totalXp: user.totalXp
+      totalXp: user.totalXp,
     };
   }
 
   private invalidSession(): AuthError {
-    return new AuthError(
-      "INVALID_SESSION",
-      "登录会话无效或已过期"
-    );
+    return new AuthError("INVALID_SESSION", "登录会话无效或已过期");
   }
 }

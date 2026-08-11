@@ -7,7 +7,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().url(),
   JWT_ACCESS_SECRET: z.string().min(32),
   WEB_ORIGIN: z.string().url(),
-  PORT: z.coerce.number().int().positive().default(4000)
+  PORT: z.coerce.number().int().positive().default(4000),
 });
 
 export const env = Object.freeze(envSchema.parse(process.env));

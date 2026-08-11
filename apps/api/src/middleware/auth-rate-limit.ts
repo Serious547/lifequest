@@ -12,13 +12,7 @@ export function createAuthRateLimit(): RequestHandler {
     standardHeaders: "draft-8",
     legacyHeaders: false,
     handler(_request, _response, next) {
-      next(
-        new AppError(
-          429,
-          "RATE_LIMITED",
-          "请求过于频繁，请稍后再试"
-        )
-      );
-    }
+      next(new AppError(429, "RATE_LIMITED", "请求过于频繁，请稍后再试"));
+    },
   });
 }

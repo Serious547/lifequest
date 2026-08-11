@@ -4,7 +4,7 @@ import type { AuthController } from "./auth.controller.js";
 export function createAuthRouter(
   controller: AuthController,
   authenticate: RequestHandler,
-  rateLimit: RequestHandler
+  rateLimit: RequestHandler,
 ): Router {
   const router = Router();
 

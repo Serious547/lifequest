@@ -5,7 +5,10 @@ import { TestProviders } from "./providers";
 
 export function renderApp(initialEntry: string, state?: unknown) {
   const router = createMemoryRouter(routes, {
-    initialEntries: state === undefined ? [initialEntry] : [{ pathname: initialEntry, state }],
+    initialEntries:
+      state === undefined
+        ? [initialEntry]
+        : [{ pathname: initialEntry, state }],
   });
 
   return {

@@ -9,32 +9,38 @@ describe("authApi", () => {
   it.each([
     ["login", "/api/v1/auth/login"],
     ["register", "/api/v1/auth/register"],
-  ] as const)("posts the %s input and returns only the public user", async (method, path) => {
-    const input = {
-      name: "Explorer",
-      email: "user@example.com",
-      password: "Quest1234!",
-    };
-    server.use(
-      http.post(`*${path}`, async ({ request }) => {
-        expect(await request.json()).toEqual(
-          method === "login"
-            ? { email: input.email, password: input.password }
-            : input,
-        );
-        return HttpResponse.json({ data: { user: publicUser } });
-      }),
-    );
+  ] as const)(
+    "posts the %s input and returns only the public user",
+    async (method, path) => {
+      const input = {
+        name: "Explorer",
+        email: "user@example.com",
+        password: "Quest1234!",
+      };
+      server.use(
+        http.post(`*${path}`, async ({ request }) => {
+          expect(await request.json()).toEqual(
+            method === "login"
+              ? { email: input.email, password: input.password }
+              : input,
+          );
+          return HttpResponse.json({ data: { user: publicUser } });
+        }),
+      );
 
-    const result =
-      method === "login"
-        ? await authApi.login({ email: input.email, password: input.password })
-        : await authApi.register(input);
+      const result =
+        method === "login"
+          ? await authApi.login({
+              email: input.email,
+              password: input.password,
+            })
+          : await authApi.register(input);
 
-    expect(result).toEqual(publicUser);
-    expect(result).not.toHaveProperty("accessToken");
-    expect(result).not.toHaveProperty("refreshToken");
-  });
+      expect(result).toEqual(publicUser);
+      expect(result).not.toHaveProperty("accessToken");
+      expect(result).not.toHaveProperty("refreshToken");
+    },
+  );
 
   it("does not recursively refresh when refresh itself returns 401", async () => {
     let calls = 0;

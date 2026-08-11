@@ -16,5 +16,7 @@ function createTestQueryClient(): QueryClient {
 
 export function TestProviders({ children }: PropsWithChildren) {
   const [queryClient] = useState(createTestQueryClient);
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  return (
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  );
 }

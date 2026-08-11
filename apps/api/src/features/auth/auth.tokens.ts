@@ -12,7 +12,7 @@ export const hashRefreshToken = (token: string): string =>
 export async function signAccessToken(
   userId: string,
   secret: Uint8Array,
-  now: Date = new Date()
+  now: Date = new Date(),
 ): Promise<string> {
   const issuedAt = Math.floor(now.getTime() / 1000);
 
@@ -25,7 +25,7 @@ export async function signAccessToken(
 
 export async function verifyAccessToken(
   token: string,
-  secret: Uint8Array
+  secret: Uint8Array,
 ): Promise<string> {
   const { payload } = await jwtVerify(token, secret, { algorithms: ["HS256"] });
 

@@ -7,7 +7,9 @@ import { TestProviders } from "../../../test/providers";
 import { server } from "../../../test/server";
 import { useCurrentUser } from "./use-current-user";
 
-const errorBody = (code: "UNAUTHENTICATED" | "INVALID_SESSION" | "INTERNAL_ERROR") => ({
+const errorBody = (
+  code: "UNAUTHENTICATED" | "INVALID_SESSION" | "INTERNAL_ERROR",
+) => ({
   error: {
     code,
     message: code === "INTERNAL_ERROR" ? "服务器暂时无法处理请求" : "请先登录",
@@ -170,7 +172,9 @@ describe("httpClient refresh coordination", () => {
       http.post("*/api/v1/auth/refresh", () => {
         refreshCalls += 1;
         if (refreshCalls === 1) {
-          return HttpResponse.json(errorBody("INVALID_SESSION"), { status: 401 });
+          return HttpResponse.json(errorBody("INVALID_SESSION"), {
+            status: 401,
+          });
         }
         expired = false;
         return HttpResponse.json({ data: { user: publicUser } });
@@ -273,9 +277,14 @@ describe("httpClient request and error contract", () => {
   it.each([
     ["empty", () => new HttpResponse(null, { status: 502 })],
     ["text", () => new HttpResponse("upstream failed", { status: 502 })],
-    ["malformed JSON", () => HttpResponse.json({ problem: "unknown" }, { status: 502 })],
+    [
+      "malformed JSON",
+      () => HttpResponse.json({ problem: "unknown" }, { status: 502 }),
+    ],
   ])("safely normalizes a %s non-JSON API error", async (suffix, response) => {
-    server.use(http.get(`*/api/v1/failure-${suffix.replace(" ", "-")}`, response));
+    server.use(
+      http.get(`*/api/v1/failure-${suffix.replace(" ", "-")}`, response),
+    );
 
     await expect(
       httpClient(`/failure-${suffix.replace(" ", "-")}`, undefined, {

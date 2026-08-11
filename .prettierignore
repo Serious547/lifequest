@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+apps/api/src/generated
+apps/web/src/components/ui
+playwright-report
+test-results
+.superpowers
+docs/superpowers
+.env
+.env.test
+*.log

@@ -1,7 +1,4 @@
-import {
-  loginInputSchema,
-  registerInputSchema
-} from "@lifequest/shared";
+import { loginInputSchema, registerInputSchema } from "@lifequest/shared";
 import type { CookieOptions, Request, RequestHandler, Response } from "express";
 import { env } from "../../config/env.js";
 import { AppError } from "../../errors/app-error.js";
@@ -14,15 +11,15 @@ const baseCookie: CookieOptions = {
   httpOnly: true,
   secure: env.NODE_ENV === "production",
   sameSite: "lax",
-  path: "/"
+  path: "/",
 };
 const accessCookie: CookieOptions = {
   ...baseCookie,
-  maxAge: 15 * 60 * 1000
+  maxAge: 15 * 60 * 1000,
 };
 const refreshCookie: CookieOptions = {
   ...baseCookie,
-  maxAge: 30 * 24 * 60 * 60 * 1000
+  maxAge: 30 * 24 * 60 * 60 * 1000,
 };
 
 function readCookie(request: Request, name: string): string | undefined {
@@ -39,14 +36,14 @@ function sessionMetadata(request: Request): {
 
   return {
     ...(userAgent ? { userAgent } : {}),
-    ...(ipAddress ? { ipAddress } : {})
+    ...(ipAddress ? { ipAddress } : {}),
   };
 }
 
 function setAuthCookies(
   response: Response,
   accessToken: string,
-  refreshToken: string
+  refreshToken: string,
 ): void {
   response.cookie(ACCESS_COOKIE, accessToken, accessCookie);
   response.cookie(REFRESH_COOKIE, refreshToken, refreshCookie);
@@ -101,7 +98,9 @@ export class AuthController {
 
   readonly me: RequestHandler = async (request, response) => {
     const authenticatedRequest = request as AuthenticatedRequest;
-    const user = await this.service.getCurrentUser(authenticatedRequest.auth.userId);
+    const user = await this.service.getCurrentUser(
+      authenticatedRequest.auth.userId,
+    );
 
     if (!user) {
       throw new AppError(401, "UNAUTHENTICATED", "请先登录");

@@ -27,7 +27,7 @@ export const errorHandler: ErrorRequestHandler = (
   error: unknown,
   _request,
   response,
-  _next
+  _next,
 ) => {
   let appError: AppError;
 
@@ -38,7 +38,7 @@ export const errorHandler: ErrorRequestHandler = (
       400,
       "VALIDATION_ERROR",
       "请求参数不正确",
-      validationDetails(error)
+      validationDetails(error),
     );
   } else if (error instanceof AuthError) {
     const status = error.code === "EMAIL_ALREADY_EXISTS" ? 409 : 401;
@@ -48,11 +48,7 @@ export const errorHandler: ErrorRequestHandler = (
     "type" in error &&
     error.type === "entity.too.large"
   ) {
-    appError = new AppError(
-      413,
-      "VALIDATION_ERROR",
-      "请求正文不能超过 32kb"
-    );
+    appError = new AppError(413, "VALIDATION_ERROR", "请求正文不能超过 32kb");
   } else if (
     error instanceof SyntaxError &&
     "status" in error &&
@@ -68,7 +64,7 @@ export const errorHandler: ErrorRequestHandler = (
       code: appError.code,
       message: appError.message,
       details: appError.details,
-      requestId: requestId(response)
-    }
+      requestId: requestId(response),
+    },
   });
 };

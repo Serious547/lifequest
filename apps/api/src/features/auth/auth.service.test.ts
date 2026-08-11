@@ -7,21 +7,21 @@ import {
   createRefreshToken,
   hashRefreshToken,
   signAccessToken,
-  verifyAccessToken
+  verifyAccessToken,
 } from "./auth.tokens.js";
 
 const validRegistration = {
   name: "Explorer",
   email: "user@example.com",
-  password: "Quest1234!"
+  password: "Quest1234!",
 };
 const validLogin = {
   email: validRegistration.email,
-  password: validRegistration.password
+  password: validRegistration.password,
 };
 const metadata = { userAgent: "Vitest", ipAddress: "127.0.0.1" };
 const accessSecret = new TextEncoder().encode(
-  "test-secret-with-at-least-32-characters"
+  "test-secret-with-at-least-32-characters",
 );
 const fixedNow = new Date("2026-08-10T00:00:00.000Z");
 let service: AuthService;
@@ -54,17 +54,17 @@ describe("AuthService", () => {
       email: "user@example.com",
       avatarUrl: null,
       level: 1,
-      totalXp: 0
+      totalXp: 0,
     });
     expect(result.user).not.toHaveProperty("passwordHash");
     expect(result.refreshToken).toMatch(/^[A-Za-z0-9_-]{43}$/);
 
     const user = await prisma.user.findUniqueOrThrow({
-      where: { email: validRegistration.email }
+      where: { email: validRegistration.email },
     });
     expect(user.passwordHash).not.toBe(validRegistration.password);
     expect(await compare(validRegistration.password, user.passwordHash)).toBe(
-      true
+      true,
     );
 
     const session = await prisma.authSession.findFirstOrThrow();
@@ -73,7 +73,7 @@ describe("AuthService", () => {
       userAgent: metadata.userAgent,
       ipAddress: metadata.ipAddress,
       revokedAt: null,
-      expiresAt: new Date("2026-09-09T00:00:00.000Z")
+      expiresAt: new Date("2026-09-09T00:00:00.000Z"),
     });
     expect(session.refreshTokenHash).toMatch(/^[a-f0-9]{64}$/);
     expect(session.refreshTokenHash).not.toBe(result.refreshToken);
@@ -84,7 +84,7 @@ describe("AuthService", () => {
 
     const verified = await jwtVerify(result.accessToken, accessSecret, {
       algorithms: ["HS256"],
-      currentDate: fixedNow
+      currentDate: fixedNow,
     });
     expect(decodeProtectedHeader(result.accessToken)).toEqual({ alg: "HS256" });
     expect(Object.keys(verified.payload).sort()).toEqual(["exp", "iat", "sub"]);
@@ -96,7 +96,7 @@ describe("AuthService", () => {
     await service.register(validRegistration, metadata);
 
     await expect(
-      service.register(validRegistration, metadata)
+      service.register(validRegistration, metadata),
     ).rejects.toMatchObject({ code: "EMAIL_ALREADY_EXISTS" });
   });
 
@@ -106,31 +106,31 @@ describe("AuthService", () => {
       data: {
         name: "Existing",
         email: "existing@example.com",
-        passwordHash: "hash"
-      }
+        passwordHash: "hash",
+      },
     });
     await prisma.authSession.create({
       data: {
         userId: existingUser.id,
         refreshTokenHash: hashRefreshToken(fixedRefreshToken),
-        expiresAt: new Date("2026-09-09T00:00:00.000Z")
-      }
+        expiresAt: new Date("2026-09-09T00:00:00.000Z"),
+      },
     });
     const collisionService = new AuthService(
       prisma,
       accessSecret,
       () => fixedNow,
-      () => fixedRefreshToken
+      () => fixedRefreshToken,
     );
 
     await expect(
       collisionService.register(
         {
           ...validRegistration,
-          email: "new-user@example.com"
+          email: "new-user@example.com",
         },
-        metadata
-      )
+        metadata,
+      ),
     ).rejects.toMatchObject({ code: "P2002" });
   });
 
@@ -146,12 +146,12 @@ describe("AuthService", () => {
 
   it.each([
     { email: validRegistration.email, password: "Wrong1234!" },
-    { email: "unknown@example.com", password: validRegistration.password }
+    { email: "unknown@example.com", password: validRegistration.password },
   ])("returns the same error for invalid credentials", async (input) => {
     await service.register(validRegistration, metadata);
 
     await expect(service.login(input, metadata)).rejects.toMatchObject({
-      code: "INVALID_CREDENTIALS"
+      code: "INVALID_CREDENTIALS",
     });
   });
 
@@ -159,17 +159,17 @@ describe("AuthService", () => {
     const passwordAtBcryptLimit = `Aa1!${"x".repeat(68)}`;
     await service.register(
       { ...validRegistration, password: passwordAtBcryptLimit },
-      metadata
+      metadata,
     );
 
     await expect(
       service.login(
         {
           email: validRegistration.email,
-          password: `${passwordAtBcryptLimit}different-suffix`
+          password: `${passwordAtBcryptLimit}different-suffix`,
         },
-        metadata
-      )
+        metadata,
+      ),
     ).rejects.toMatchObject({ code: "INVALID_CREDENTIALS" });
   });
 
@@ -180,16 +180,16 @@ describe("AuthService", () => {
 
     expect(second.refreshToken).not.toBe(first.refreshToken);
     await expect(
-      service.refresh(first.refreshToken, metadata)
+      service.refresh(first.refreshToken, metadata),
     ).rejects.toMatchObject({ code: "INVALID_SESSION" });
 
     const sessions = await prisma.authSession.findMany({
-      orderBy: { createdAt: "asc" }
+      orderBy: { createdAt: "asc" },
     });
     expect(sessions).toHaveLength(2);
-    expect(sessions.filter((session) => session.revokedAt !== null)).toHaveLength(
-      1
-    );
+    expect(
+      sessions.filter((session) => session.revokedAt !== null),
+    ).toHaveLength(1);
   });
 
   it("allows only one winner when the same refresh token is used concurrently", async () => {
@@ -197,16 +197,16 @@ describe("AuthService", () => {
 
     const attempts = await Promise.allSettled([
       service.refresh(first.refreshToken, metadata),
-      service.refresh(first.refreshToken, metadata)
+      service.refresh(first.refreshToken, metadata),
     ]);
 
-    expect(attempts.filter((attempt) => attempt.status === "fulfilled")).toHaveLength(
-      1
-    );
+    expect(
+      attempts.filter((attempt) => attempt.status === "fulfilled"),
+    ).toHaveLength(1);
     const rejected = attempts.find((attempt) => attempt.status === "rejected");
     expect(rejected).toMatchObject({
       status: "rejected",
-      reason: { code: "INVALID_SESSION" }
+      reason: { code: "INVALID_SESSION" },
     });
     expect(await prisma.authSession.count()).toBe(2);
   });
@@ -216,18 +216,18 @@ describe("AuthService", () => {
     const afterExpiry = new AuthService(
       prisma,
       accessSecret,
-      () => new Date("2026-09-09T00:00:00.001Z")
+      () => new Date("2026-09-09T00:00:00.001Z"),
     );
 
     await expect(
-      afterExpiry.refresh(result.refreshToken, metadata)
+      afterExpiry.refresh(result.refreshToken, metadata),
     ).rejects.toMatchObject({ code: "INVALID_SESSION" });
     expect(await prisma.authSession.count()).toBe(1);
   });
 
   it("rejects unknown refresh tokens with the same session error", async () => {
     await expect(
-      service.refresh("an-unknown-refresh-token", metadata)
+      service.refresh("an-unknown-refresh-token", metadata),
     ).rejects.toMatchObject({ code: "INVALID_SESSION" });
   });
 
@@ -237,7 +237,7 @@ describe("AuthService", () => {
     await service.logout(result.refreshToken);
 
     await expect(
-      service.refresh(result.refreshToken, metadata)
+      service.refresh(result.refreshToken, metadata),
     ).rejects.toMatchObject({ code: "INVALID_SESSION" });
   });
 
@@ -250,10 +250,10 @@ describe("AuthService", () => {
     const session = await prisma.authSession.findFirstOrThrow();
     const expectedTtl = 30 * 24 * 60 * 60 * 1000;
     expect(session.expiresAt.getTime()).toBeGreaterThanOrEqual(
-      beforeRegistration + expectedTtl
+      beforeRegistration + expectedTtl,
     );
     expect(session.expiresAt.getTime()).toBeLessThanOrEqual(
-      Date.now() + expectedTtl
+      Date.now() + expectedTtl,
     );
   });
 });
@@ -269,7 +269,7 @@ describe("auth tokens", () => {
 
   it("hashes refresh tokens with SHA-256", () => {
     expect(hashRefreshToken("known-token")).toBe(
-      "49e2e40e591e61357758299c8cee170fb9fa7da160ec8acf110a4a409d905aaf"
+      "49e2e40e591e61357758299c8cee170fb9fa7da160ec8acf110a4a409d905aaf",
     );
   });
 
@@ -277,7 +277,7 @@ describe("auth tokens", () => {
     const token = await signAccessToken("user_test", accessSecret);
 
     await expect(verifyAccessToken(token, accessSecret)).resolves.toBe(
-      "user_test"
+      "user_test",
     );
   });
 
@@ -289,7 +289,7 @@ describe("auth tokens", () => {
       .sign(accessSecret);
 
     await expect(verifyAccessToken(token, accessSecret)).rejects.toThrow(
-      "Missing token subject"
+      "Missing token subject",
     );
   });
 });

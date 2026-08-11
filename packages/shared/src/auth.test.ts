@@ -27,7 +27,7 @@ describe("registerInputSchema", () => {
     const result = registerInputSchema.safeParse({
       name: "Explorer",
       email: "user@example.com",
-      password: `${"😀".repeat(18)}Aa1!`
+      password: `${"😀".repeat(18)}Aa1!`,
     });
 
     expect(result.success).toBe(false);
@@ -38,7 +38,7 @@ describe("loginInputSchema", () => {
   it("rejects a password longer than 72 UTF-8 bytes", () => {
     const result = loginInputSchema.safeParse({
       email: "user@example.com",
-      password: `${"Aa1!"}${"x".repeat(68)}different-suffix`
+      password: `${"Aa1!"}${"x".repeat(68)}different-suffix`,
     });
 
     expect(result.success).toBe(false);

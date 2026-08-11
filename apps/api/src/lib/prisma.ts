@@ -13,7 +13,7 @@ const adapter = new PrismaMariaDb({
   user: decodeURIComponent(url.username),
   password: decodeURIComponent(url.password),
   database: prismaDatabaseName,
-  connectionLimit: env.NODE_ENV === "test" ? 2 : 10
+  connectionLimit: env.NODE_ENV === "test" ? 2 : 10,
 });
 
 export const prisma = new PrismaClient({ adapter });

@@ -5,10 +5,7 @@ import {
   type RegisterInput,
 } from "@lifequest/shared";
 import { z } from "zod";
-import {
-  httpClient,
-  type HttpClientOptions,
-} from "../../../lib/http-client";
+import { httpClient, type HttpClientOptions } from "../../../lib/http-client";
 
 const userResponseSchema = z.object({
   data: z.object({ user: publicUserSchema }),

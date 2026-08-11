@@ -77,7 +77,11 @@ function LoginForm() {
   });
 
   return (
-    <form className="auth-form" onSubmit={form.handleSubmit((input) => mutation.mutate(input))} noValidate>
+    <form
+      className="auth-form"
+      onSubmit={form.handleSubmit((input) => mutation.mutate(input))}
+      noValidate
+    >
       <div className="field-stack">
         <Label htmlFor="email">邮箱</Label>
         <Input
@@ -85,11 +89,16 @@ function LoginForm() {
           id="email"
           type="email"
           aria-invalid={Boolean(form.formState.errors.email)}
-          aria-describedby={form.formState.errors.email ? "email-error" : undefined}
+          aria-describedby={
+            form.formState.errors.email ? "email-error" : undefined
+          }
           placeholder="explorer@example.com"
           {...form.register("email")}
         />
-        <FieldError id="email-error" message={form.formState.errors.email?.message} />
+        <FieldError
+          id="email-error"
+          message={form.formState.errors.email?.message}
+        />
       </div>
       <div className="field-stack">
         <Label htmlFor="password">密码</Label>
@@ -98,14 +107,24 @@ function LoginForm() {
           id="password"
           type="password"
           aria-invalid={Boolean(form.formState.errors.password)}
-          aria-describedby={form.formState.errors.password ? "password-error" : undefined}
+          aria-describedby={
+            form.formState.errors.password ? "password-error" : undefined
+          }
           placeholder="输入你的访问口令"
           {...form.register("password")}
         />
-        <FieldError id="password-error" message={form.formState.errors.password?.message} />
+        <FieldError
+          id="password-error"
+          message={form.formState.errors.password?.message}
+        />
       </div>
       <AuthError error={mutation.error} />
-      <Button className="auth-submit" disabled={mutation.isPending} size="lg" type="submit">
+      <Button
+        className="auth-submit"
+        disabled={mutation.isPending}
+        size="lg"
+        type="submit"
+      >
         {mutation.isPending ? (
           <>
             <LoaderCircle className="spin" aria-hidden="true" />
@@ -118,7 +137,11 @@ function LoginForm() {
           </>
         )}
       </Button>
-      {mutation.isPending ? <p className="sr-only" role="status">正在验证账号</p> : null}
+      {mutation.isPending ? (
+        <p className="sr-only" role="status">
+          正在验证账号
+        </p>
+      ) : null}
     </form>
   );
 }
@@ -140,18 +163,27 @@ function RegisterForm() {
   });
 
   return (
-    <form className="auth-form" onSubmit={form.handleSubmit((input) => mutation.mutate(input))} noValidate>
+    <form
+      className="auth-form"
+      onSubmit={form.handleSubmit((input) => mutation.mutate(input))}
+      noValidate
+    >
       <div className="field-stack">
         <Label htmlFor="name">昵称</Label>
         <Input
           autoComplete="nickname"
           id="name"
           aria-invalid={Boolean(form.formState.errors.name)}
-          aria-describedby={form.formState.errors.name ? "name-error" : undefined}
+          aria-describedby={
+            form.formState.errors.name ? "name-error" : undefined
+          }
           placeholder="你希望被如何称呼"
           {...form.register("name")}
         />
-        <FieldError id="name-error" message={form.formState.errors.name?.message} />
+        <FieldError
+          id="name-error"
+          message={form.formState.errors.name?.message}
+        />
       </div>
       <div className="field-stack">
         <Label htmlFor="email">邮箱</Label>
@@ -160,11 +192,16 @@ function RegisterForm() {
           id="email"
           type="email"
           aria-invalid={Boolean(form.formState.errors.email)}
-          aria-describedby={form.formState.errors.email ? "email-error" : undefined}
+          aria-describedby={
+            form.formState.errors.email ? "email-error" : undefined
+          }
           placeholder="explorer@example.com"
           {...form.register("email")}
         />
-        <FieldError id="email-error" message={form.formState.errors.email?.message} />
+        <FieldError
+          id="email-error"
+          message={form.formState.errors.email?.message}
+        />
       </div>
       <div className="field-stack">
         <Label htmlFor="password">密码</Label>
@@ -173,15 +210,27 @@ function RegisterForm() {
           id="password"
           type="password"
           aria-invalid={Boolean(form.formState.errors.password)}
-          aria-describedby={form.formState.errors.password ? "password-error" : "password-hint"}
+          aria-describedby={
+            form.formState.errors.password ? "password-error" : "password-hint"
+          }
           placeholder="至少 10 位，包含大小写、数字和符号"
           {...form.register("password")}
         />
-        <p className="field-hint" id="password-hint">至少 10 位，包含大小写字母、数字和特殊字符。</p>
-        <FieldError id="password-error" message={form.formState.errors.password?.message} />
+        <p className="field-hint" id="password-hint">
+          至少 10 位，包含大小写字母、数字和特殊字符。
+        </p>
+        <FieldError
+          id="password-error"
+          message={form.formState.errors.password?.message}
+        />
       </div>
       <AuthError error={mutation.error} />
-      <Button className="auth-submit" disabled={mutation.isPending} size="lg" type="submit">
+      <Button
+        className="auth-submit"
+        disabled={mutation.isPending}
+        size="lg"
+        type="submit"
+      >
         {mutation.isPending ? (
           <>
             <LoaderCircle className="spin" aria-hidden="true" />
@@ -194,7 +243,11 @@ function RegisterForm() {
           </>
         )}
       </Button>
-      {mutation.isPending ? <p className="sr-only" role="status">正在建立账号</p> : null}
+      {mutation.isPending ? (
+        <p className="sr-only" role="status">
+          正在建立账号
+        </p>
+      ) : null}
     </form>
   );
 }

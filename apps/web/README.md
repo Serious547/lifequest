@@ -1,32 +1,17 @@
-# React + TypeScript + Vite
+# LifeQuest Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+这里是 LifeQuest 的 React 19 前端 workspace，包含注册/登录页面、受保护路由、冒险控制台应用壳、组件测试和真实 Playwright E2E。
 
-Currently, two official plugins are available:
+完整安装、MySQL/API 启动、安全边界和常用命令请阅读仓库根目录的 [README](../../README.md)；推荐代码阅读顺序见 [第一阶段学习路线](../../docs/learning-path.md)。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+在仓库根目录运行常用 Web 命令：
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm run dev -w apps/web
+npm run lint -w apps/web
+npm run typecheck -w apps/web
+npm run build -w apps/web
+npm run test:e2e -w apps/web
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+单独启动 Web 时，真实认证仍需要根 `.env` 中配置的 API 和已启动的 `apps/api`。本项目的标准代码质量配置是根级 ESLint flat config 与 Prettier，不使用 Vite 模板文档中的默认规则。

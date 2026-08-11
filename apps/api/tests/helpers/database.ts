@@ -2,7 +2,7 @@ import {
   prisma,
   prismaDatabaseHost,
   prismaDatabasePort,
-  prismaDatabaseName
+  prismaDatabaseName,
 } from "../../src/lib/prisma.js";
 
 export function assertTestDatabaseName(databaseName: string): void {
@@ -12,10 +12,7 @@ export function assertTestDatabaseName(databaseName: string): void {
 }
 
 export function assertTestDatabase(): void {
-  if (
-    prismaDatabaseHost !== "127.0.0.1" ||
-    prismaDatabasePort !== 3307
-  ) {
+  if (prismaDatabaseHost !== "127.0.0.1" || prismaDatabasePort !== 3307) {
     throw new Error("Refusing to clear a non-test database");
   }
 

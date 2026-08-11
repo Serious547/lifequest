@@ -4,13 +4,17 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "dotenv -e ../../.env -- tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:test:deploy": "dotenv -e ../../.env.test -- prisma migrate deploy",
     "test:db:prepare": "dotenv -e ../../.env.test -- prisma migrate reset --force",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "start:e2e": "dotenv -e ../../.env.test -- tsx src/server.ts",
+    "e2e:server": "npm run db:test:deploy && npm run start:e2e"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.9.1",

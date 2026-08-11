@@ -11,7 +11,7 @@ import { resetTestDatabase } from "./helpers/database.js";
 const validRegistration = {
   name: "Explorer",
   email: "user@example.com",
-  password: "Quest1234!"
+  password: "Quest1234!",
 };
 
 function setCookies(response: request.Response): string[] {
@@ -37,7 +37,7 @@ function cookiePair(cookies: string[], name: string): string {
 function expectStableError(
   response: request.Response,
   status: number,
-  code: string
+  code: string,
 ): void {
   expect(response.status).toBe(status);
   expect(response.body).toEqual({
@@ -45,8 +45,8 @@ function expectStableError(
       code,
       message: expect.any(String),
       details: expect.any(Object),
-      requestId: expect.any(String)
-    }
+      requestId: expect.any(String),
+    },
   });
   expect(response.headers["x-request-id"]).toBe(response.body.error.requestId);
 }
@@ -72,12 +72,12 @@ describe("authentication REST API", () => {
           email: "user@example.com",
           avatarUrl: null,
           level: 1,
-          totalXp: 0
-        }
-      }
+          totalXp: 0,
+        },
+      },
     });
     expect(JSON.stringify(response.body)).not.toMatch(
-      /password|accessToken|refreshToken|Quest1234!/i
+      /password|accessToken|refreshToken|Quest1234!/i,
     );
 
     const cookies = setCookies(response);
@@ -88,11 +88,11 @@ describe("authentication REST API", () => {
       expect(cookie).toContain("Path=/");
     }
     expect(cookies.find((cookie) => cookie.startsWith("lq_access="))).toContain(
-      "Max-Age=900"
+      "Max-Age=900",
     );
-    expect(cookies.find((cookie) => cookie.startsWith("lq_refresh="))).toContain(
-      "Max-Age=2592000"
-    );
+    expect(
+      cookies.find((cookie) => cookie.startsWith("lq_refresh=")),
+    ).toContain("Max-Age=2592000");
   });
 
   it("logs in with valid credentials without returning tokens in JSON", async () => {
@@ -101,7 +101,7 @@ describe("authentication REST API", () => {
 
     const response = await request(app).post("/api/v1/auth/login").send({
       email: " USER@example.com ",
-      password: validRegistration.password
+      password: validRegistration.password,
     });
 
     expect(response.status).toBe(200);
@@ -139,9 +139,11 @@ describe("authentication REST API", () => {
 
     for (const input of [
       { email: validRegistration.email, password: "Wrong1234!" },
-      { email: "unknown@example.com", password: validRegistration.password }
+      { email: "unknown@example.com", password: validRegistration.password },
     ]) {
-      const response = await request(app).post("/api/v1/auth/login").send(input);
+      const response = await request(app)
+        .post("/api/v1/auth/login")
+        .send(input);
       expectStableError(response, 401, "INVALID_CREDENTIALS");
     }
   });
@@ -155,7 +157,7 @@ describe("authentication REST API", () => {
     expect(response.status).toBe(200);
     expect(response.body.data.user).toMatchObject({
       name: "Explorer",
-      email: "user@example.com"
+      email: "user@example.com",
     });
     expect(response.body.data.user).not.toHaveProperty("passwordHash");
   });
@@ -182,7 +184,11 @@ describe("authentication REST API", () => {
       .setExpirationTime(2)
       .sign(secret);
 
-    for (const cookie of [undefined, "lq_access=invalid", `lq_access=${expiredToken}`]) {
+    for (const cookie of [
+      undefined,
+      "lq_access=invalid",
+      `lq_access=${expiredToken}`,
+    ]) {
       let operation = request(createApp()).get("/api/v1/auth/me");
       if (cookie) {
         operation = operation.set("Cookie", cookie);
@@ -198,10 +204,7 @@ describe("authentication REST API", () => {
     const registration = await request(app)
       .post("/api/v1/auth/register")
       .send(validRegistration);
-    const oldRefreshCookie = cookiePair(
-      setCookies(registration),
-      "lq_refresh"
-    );
+    const oldRefreshCookie = cookiePair(setCookies(registration), "lq_refresh");
 
     const refreshed = await request(app)
       .post("/api/v1/auth/refresh")
@@ -209,9 +212,11 @@ describe("authentication REST API", () => {
 
     expect(refreshed.status).toBe(200);
     expect(refreshed.body.data.user.email).toBe("user@example.com");
-    expect(JSON.stringify(refreshed.body)).not.toMatch(/accessToken|refreshToken/);
+    expect(JSON.stringify(refreshed.body)).not.toMatch(
+      /accessToken|refreshToken/,
+    );
     expect(cookiePair(setCookies(refreshed), "lq_refresh")).not.toBe(
-      oldRefreshCookie
+      oldRefreshCookie,
     );
 
     const reused = await request(app)
@@ -268,7 +273,7 @@ describe("API security middleware", () => {
     "safe\nforged-log-line",
     "safe\rforged-header",
     "safe\trequest",
-    "safe\u001bescape"
+    "safe\u001bescape",
   ])("rejects request IDs containing control characters", (value) => {
     expect(isValidRequestId(value)).toBe(false);
   });
@@ -324,7 +329,7 @@ describe("API security middleware", () => {
     expect(logout.status).toBe(200);
     expect(setCookies(logout)).toHaveLength(2);
     expect(
-      setCookies(logout).every((cookie) => cookie.includes("Max-Age=0"))
+      setCookies(logout).every((cookie) => cookie.includes("Max-Age=0")),
     ).toBe(true);
   });
 
@@ -334,7 +339,9 @@ describe("API security middleware", () => {
       .set("Origin", env.WEB_ORIGIN);
 
     expect(response.status).toBe(200);
-    expect(response.headers["access-control-allow-origin"]).toBe(env.WEB_ORIGIN);
+    expect(response.headers["access-control-allow-origin"]).toBe(
+      env.WEB_ORIGIN,
+    );
     expect(response.headers["access-control-allow-credentials"]).toBe("true");
     expect(response.headers["x-content-type-options"]).toBe("nosniff");
   });
@@ -345,7 +352,7 @@ describe("API security middleware", () => {
       write(chunk, _encoding, callback) {
         output += chunk.toString();
         callback();
-      }
+      },
     });
     const secrets = [
       "authorization-super-secret",
@@ -353,7 +360,7 @@ describe("API security middleware", () => {
       "Password1!password-super-secret",
       "access-token-super-secret",
       "refresh-token-super-secret",
-      "url-token-super-secret"
+      "url-token-super-secret",
     ];
     const app = createApp({ loggerStream: stream });
 
@@ -366,14 +373,14 @@ describe("API security middleware", () => {
         email: "logger@example.com",
         password: secrets[2],
         accessToken: secrets[3],
-        refreshToken: secrets[4]
+        refreshToken: secrets[4],
       });
     await new Promise<void>((resolve) => setImmediate(resolve));
 
     expect(response.status).toBe(201);
     expect(output).toContain(response.headers["x-request-id"]);
     const responseTokens = setCookies(response).map((cookie) =>
-      cookie.slice(cookie.indexOf("=") + 1, cookie.indexOf(";"))
+      cookie.slice(cookie.indexOf("=") + 1, cookie.indexOf(";")),
     );
     expect(responseTokens).toHaveLength(2);
     for (const secret of secrets) {

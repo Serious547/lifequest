@@ -26,7 +26,10 @@ describe("认证页面", () => {
       ),
       http.post("*/api/v1/auth/register", async ({ request }) => {
         submittedBody = await request.json();
-        return HttpResponse.json({ data: { user: publicUser } }, { status: 201 });
+        return HttpResponse.json(
+          { data: { user: publicUser } },
+          { status: 201 },
+        );
       }),
     );
 
@@ -36,7 +39,9 @@ describe("认证页面", () => {
     await user.type(screen.getByLabelText("密码"), "Quest1234!");
     await user.click(screen.getByRole("button", { name: "创建账号" }));
 
-    expect(await screen.findByRole("heading", { name: "今日任务" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "今日任务" }),
+    ).toBeInTheDocument();
     expect(submittedBody).toEqual({
       name: "Explorer",
       email: "user@example.com",
@@ -70,7 +75,9 @@ describe("认证页面", () => {
     await user.type(screen.getByLabelText("密码"), "Quest1234!");
     await user.click(screen.getByRole("button", { name: "进入控制台" }));
 
-    expect(await screen.findByRole("heading", { name: "今日任务" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "今日任务" }),
+    ).toBeInTheDocument();
   });
 
   it("拒绝把外部 URL 作为登录后的跳转目标", async () => {
@@ -99,7 +106,9 @@ describe("认证页面", () => {
     await user.type(screen.getByLabelText("密码"), "Quest1234!");
     await user.click(screen.getByRole("button", { name: "进入控制台" }));
 
-    expect(await screen.findByRole("heading", { name: "今日任务" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "今日任务" }),
+    ).toBeInTheDocument();
   });
 
   it("切换认证模式后仍保留安全的站内回跳地址", async () => {
@@ -130,7 +139,9 @@ describe("认证页面", () => {
     await user.type(screen.getByLabelText("密码"), "Quest1234!");
     await user.click(screen.getByRole("button", { name: "创建账号" }));
 
-    expect(await screen.findByRole("heading", { name: "今日任务" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "今日任务" }),
+    ).toBeInTheDocument();
     expect(router.state.location.search).toBe("?panel=briefing");
   });
 
@@ -153,7 +164,10 @@ describe("认证页面", () => {
       ),
       http.post("*/api/v1/auth/register", () => {
         requestSpy();
-        return HttpResponse.json({ data: { user: publicUser } }, { status: 201 });
+        return HttpResponse.json(
+          { data: { user: publicUser } },
+          { status: 201 },
+        );
       }),
     );
 
@@ -187,7 +201,10 @@ describe("认证页面", () => {
       ),
       http.post("*/api/v1/auth/register", async () => {
         await pendingRequest;
-        return HttpResponse.json({ data: { user: publicUser } }, { status: 201 });
+        return HttpResponse.json(
+          { data: { user: publicUser } },
+          { status: 201 },
+        );
       }),
     );
 
@@ -238,7 +255,9 @@ describe("认证页面", () => {
     await user.type(screen.getByLabelText("密码"), "wrong-password");
     await user.click(screen.getByRole("button", { name: "进入控制台" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("邮箱或密码不正确");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "邮箱或密码不正确",
+    );
     expect(screen.queryByText(/internal|secret/i)).not.toBeInTheDocument();
   });
 });

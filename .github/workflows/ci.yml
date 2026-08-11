@@ -1,0 +1,79 @@
+name: 持续集成
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 质量检查与认证验收
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NODE_ENV: test
+      DATABASE_URL: mysql://lifequest_test_app:replace-with-test-password@127.0.0.1:3307/lifequest_test
+      SHADOW_DATABASE_URL: mysql://lifequest_test_app:replace-with-test-password@127.0.0.1:3307/lifequest_test_shadow
+      JWT_ACCESS_SECRET: replace-with-at-least-32-test-characters
+      WEB_ORIGIN: http://localhost:5173
+      VITE_API_URL: http://localhost:4000
+      PORT: 4000
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: lifequest_test
+          MYSQL_USER: lifequest_test_app
+          MYSQL_PASSWORD: replace-with-test-password
+          MYSQL_ROOT_PASSWORD: replace-with-test-root-password
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -preplace-with-test-root-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 创建隔离测试环境文件
+        run: cp .env.test.example .env.test
+
+      - name: 生成 Prisma Client
+        run: npm run db:generate -w apps/api
+
+      - name: 部署测试数据库迁移
+        run: npm run db:test:deploy -w apps/api
+
+      - name: 运行质量门槛
+        run: npm run verify
+
+      - name: 安装 Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: 运行真实认证 E2E
+        run: npm run test:e2e -w apps/web
+
+      - name: 上传失败诊断产物
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-artifacts
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          if-no-files-found: ignore
+          retention-days: 7
