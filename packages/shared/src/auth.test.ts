@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { apiErrorSchema } from "./api.js";
-import { registerInputSchema } from "./auth.js";
+import { loginInputSchema, registerInputSchema } from "./auth.js";
 
 describe("registerInputSchema", () => {
   it("normalizes email and accepts a valid account", () => {
@@ -18,6 +18,27 @@ describe("registerInputSchema", () => {
       name: "Explorer",
       email: "user@example.com",
       password: "12345678",
+    });
+
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects a password longer than 72 UTF-8 bytes", () => {
+    const result = registerInputSchema.safeParse({
+      name: "Explorer",
+      email: "user@example.com",
+      password: `${"😀".repeat(18)}Aa1!`
+    });
+
+    expect(result.success).toBe(false);
+  });
+});
+
+describe("loginInputSchema", () => {
+  it("rejects a password longer than 72 UTF-8 bytes", () => {
+    const result = loginInputSchema.safeParse({
+      email: "user@example.com",
+      password: `${"Aa1!"}${"x".repeat(68)}different-suffix`
     });
 
     expect(result.success).toBe(false);

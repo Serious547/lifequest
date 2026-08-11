@@ -8,7 +8,8 @@ export default defineConfig({
         test: {
           name: "api",
           environment: "node",
-          include: ["tests/**/*.test.ts"],
+          fileParallelism: false,
+          include: ["tests/**/*.test.ts", "src/**/*.test.ts"],
           setupFiles: ["./tests/setup.ts"]
         }
       },
