@@ -10,7 +10,7 @@
     "packages/*"
   ],
   "scripts": {
-    "postinstall": "node scripts/generate-prisma-client.mjs",
+    "postinstall": "npm run build -w packages/shared && node scripts/generate-prisma-client.mjs",
     "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
     "build": "npm run build --workspaces --if-present",
     "test": "vitest --config vitest.config.ts",
@@ -19,8 +19,9 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "check:generated": "node scripts/check-generated-untracked.mjs",
+    "check:shared-ready": "node scripts/check-shared-ready.mjs",
     "test:e2e": "npm run test:e2e -w apps/web",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm test -- --run && npm run build && npm run check:generated"
+    "verify": "npm run format:check && npm run lint && npm run check:shared-ready && npm run typecheck && npm test -- --run && npm run build && npm run check:generated"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
